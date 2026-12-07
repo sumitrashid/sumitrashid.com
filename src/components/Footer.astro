@@ -1,6 +1,16 @@
 ---
 import { site } from '../data/site';
 const year = new Date().getFullYear();
+
+const profiles = [
+  { label: 'Instagram', href: 'https://www.instagram.com/sumit.rashid' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@nssumitrashid' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/nssumit' },
+  { label: 'Letterboxd', href: 'https://letterboxd.com/sumitltrbx/' },
+  { label: 'Goodreads', href: 'https://www.goodreads.com/user/show/134431443-sumit-rashid' },
+  { label: 'X', href: 'https://x.com/SumitRashid' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@sumitrashid0' },
+];
 ---
 
 <footer class="site-footer">
@@ -8,9 +18,10 @@ const year = new Date().getFullYear();
     <span class="serif footer-name">{site.name}</span>
     <nav class="nav" aria-label="Footer">
       {site.footerNav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a href={`mailto:${site.email}`}>Contact</a>
-      <a href={site.social.instagram} rel="me noopener">Instagram</a>
-      <a href={site.social.linkedin} rel="me noopener">LinkedIn</a>
+      <a href="mailto:thesumistsm@gmail.com">Contact</a>
+      {profiles.map((p) => (
+        <a href={p.href} target="_blank" rel="me noopener noreferrer">{p.label}</a>
+      ))}
       <a href="/rss.xml">RSS</a>
     </nav>
     <span class="muted footer-copy">© {year} {site.name}</span>
