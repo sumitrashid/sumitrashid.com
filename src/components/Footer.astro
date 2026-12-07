@@ -1,29 +1,18 @@
 ---
 import { site } from '../data/site';
+import * as si from 'simple-icons';
 const year = new Date().getFullYear();
 
-const icons = {
-  mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
-  instagram: '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
-  youtube: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>',
-  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-  letterboxd: '<circle cx="5" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="19" cy="12" r="3.5"/>',
-  goodreads: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
-  x: '<path d="M4 4l16 16M20 4L4 20"/>',
-  tiktok: '<path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>',
-  rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
-};
-
 const links = [
-  { label: 'Email', icon: 'mail', href: 'mailto:thesumistsm@gmail.com', external: false },
-  { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/sumit.rashid', external: true },
-  { label: 'YouTube', icon: 'youtube', href: 'https://www.youtube.com/@nssumitrashid', external: true },
-  { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/nssumit', external: true },
-  { label: 'Letterboxd', icon: 'letterboxd', href: 'https://letterboxd.com/sumitltrbx/', external: true },
-  { label: 'Goodreads', icon: 'goodreads', href: 'https://www.goodreads.com/user/show/134431443-sumit-rashid', external: true },
-  { label: 'X', icon: 'x', href: 'https://x.com/SumitRashid', external: true },
-  { label: 'TikTok', icon: 'tiktok', href: 'https://www.tiktok.com/@sumitrashid0', external: true },
-  { label: 'RSS feed', icon: 'rss', href: '/rss.xml', external: false },
+  { label: 'Email', icon: si.siGmail, href: 'mailto:thesumistsm@gmail.com', external: false },
+  { label: 'Instagram', icon: si.siInstagram, href: 'https://www.instagram.com/sumit.rashid', external: true },
+  { label: 'YouTube', icon: si.siYoutube, href: 'https://www.youtube.com/@nssumitrashid', external: true },
+  { label: 'LinkedIn', icon: si.siLinkedin, href: 'https://www.linkedin.com/in/nssumit', external: true },
+  { label: 'Letterboxd', icon: si.siLetterboxd, href: 'https://letterboxd.com/sumitltrbx/', external: true },
+  { label: 'Goodreads', icon: si.siGoodreads, href: 'https://www.goodreads.com/user/show/134431443-sumit-rashid', external: true },
+  { label: 'X', icon: si.siX, href: 'https://x.com/SumitRashid', external: true },
+  { label: 'TikTok', icon: si.siTiktok, href: 'https://www.tiktok.com/@sumitrashid0', external: true },
+  { label: 'RSS feed', icon: si.siRss, href: '/rss.xml', external: false },
 ];
 ---
 
@@ -41,18 +30,13 @@ const links = [
             title={l.label}
             {...(l.external ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}
           >
-            <svg
-              viewBox="0 0 24 24"
-              width="20"
-              height="20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              set:html={icons[l.icon]}
-            />
+            {l.icon ? (
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d={l.icon.path} />
+              </svg>
+            ) : (
+              <span>{l.label}</span>
+            )}
           </a>
         ))}
       </span>
@@ -72,7 +56,7 @@ const links = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.35rem; /* larger tap target on phones */
+    padding: 0.35rem;
     opacity: 0.75;
     transition: opacity 0.15s ease;
   }
